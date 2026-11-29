@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Delyssa — Café · Crêperie, Sherbrooke</title>
+<meta name="description" content="Café Delyssa — L'esprit de la Méditerranée au cœur de Sherbrooke. Cafés, boissons signatures, crêpes et saveurs authentiques. 4700, boul. de Portland, suite 200, Sherbrooke.">
+<style>
+  :root{
+    --cream:#FAF5EC; --cream2:#F3EAD9; --ink:#211A13; --muted:#6B5D4F;
+    --terra:#B4552D; --terra-d:#8F3F1F; --gold:#C9A227; --green:#2F4A3C;
+    --card:#FFFDF8; --line:#E7DCC8; --shadow:0 6px 24px rgba(33,26,19,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  a{color:var(--terra)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;max-width:1060px;margin:0 auto;padding:12px 20px}
+  .brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.14em;font-size:19px;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--terra)}
+  nav{display:flex;gap:4px;align-items:center}
+  nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+  nav a:hover{background:var(--cream2)}
+  #langToggle{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;margin-left:6px}
+  /* hero */
+  .hero{padding:64px 0 44px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#F7E8C8 0%,var(--cream) 62%)}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:14px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,6vw,56px);line-height:1.12;margin:0 0 16px;max-width:760px;margin-left:auto;margin-right:auto}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:640px;margin:0 auto 22px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 26px}
+  .badge{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:13px 26px;font-size:16px}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary:hover{background:var(--terra-d)}
+  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+  /* sections */
+  section{padding:52px 0}
+  .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:8px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 10px}
+  .sub{color:var(--muted);max-width:680px;margin:0 0 28px}
+  /* festive */
+  .festive{background:var(--green);color:#F7F2E6;border-radius:24px;padding:36px 32px}
+  .festive .kicker{color:var(--gold)}
+  .festive h2{color:#fff}
+  .festive .sub{color:#D8CFBB}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .fcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px}
+  .fcard h3{margin:0 0 8px;font-family:Georgia,serif;font-size:20px;color:#fff}
+  .fcard p{margin:0;color:#E9E2D2;font-size:15px}
+  .tag{display:inline-block;background:var(--gold);color:#211A13;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+  /* menu */
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+  .mcard h3{font-family:Georgia,serif;font-size:21px;margin:0 0 6px;color:var(--terra-d)}
+  .mcard p{margin:0;color:var(--ink);font-size:15px}
+  .mcard p em{color:var(--muted)}
+  /* vip */
+  .vip{background:var(--ink);color:#F7F2E6;border-radius:24px;padding:36px 32px;text-align:center}
+  .vip .kicker{color:var(--gold)}
+  .vip h2{color:#fff}
+  .vip p{color:#D8CFBB;max-width:620px;margin:0 auto}
+  .vip strong{color:#fff}
+  /* gallery */
+  .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .gcard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .gtile{height:150px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:54px;font-weight:700;color:#fff}
+  .gtile.t1{background:linear-gradient(135deg,#B4552D,#7A3B1E)}
+  .gtile.t2{background:linear-gradient(135deg,#2F4A3C,#1E2F27)}
+  .gtile.t3{background:linear-gradient(135deg,#C9A227,#8A6D1B)}
+  .gtile.t4{background:linear-gradient(135deg,#7A4A6B,#4A2A40)}
+  .gcard .gbody{padding:16px 18px}
+  .gcard h3{margin:0 0 4px;font-size:17px;font-family:Georgia,serif}
+  .gcard p{margin:0;color:var(--muted);font-size:14px}
+  .gcard .go{color:var(--terra);font-weight:700;font-size:14px;display:block;margin-top:8px}
+  /* visit */
+  .visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+  .vcard h3{font-family:Georgia,serif;font-size:19px;margin:0 0 8px}
+  .vcard p{margin:0 0 6px}
+  .vcard a{font-weight:700}
+  .big-phone{font-size:22px;font-weight:800;color:var(--ink);text-decoration:none}
+  /* footer */
+  footer{background:var(--ink);color:#CFC6B8;padding:36px 0 96px;margin-top:20px}
+  footer p{margin:0 0 8px}
+  footer a{color:#F7F2E6}
+  .demo-note{border:1px dashed #8A7D6B;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#B9AE9C;margin-top:20px}
+  /* sticky bar */
+  .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.10)}
+  .sticky-bar a{flex:1;text-align:center;padding:15px 8px;font-weight:800;font-size:16px;text-decoration:none}
+  .sticky-call{color:#fff;background:var(--terra)}
+  .sticky-dir{color:var(--ink)}
+  @media (max-width:640px){
+    nav a{display:none}
+    section{padding:40px 0}
+    .hero{padding:48px 0 36px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#">CAFÉ <span>DELYSSA</span></a>
+    <nav>
+      <a href="#fetes" data-fr="Menu des Fêtes" data-en="Holiday Menu">Menu des Fêtes</a>
+      <a href="#menu" data-fr="Nos spécialités" data-en="Our Specialties">Nos spécialités</a>
+      <a href="#visite" data-fr="Nous trouver" data-en="Find Us">Nous trouver</a>
+      <button id="langToggle" type="button">EN</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-fr="Café · Crêperie — Sherbrooke" data-en="Café · Crêperie — Sherbrooke">Café · Crêperie — Sherbrooke</div>
+    <h1 data-fr="L'esprit de la Méditerranée au cœur de Sherbrooke." data-en="The spirit of the Mediterranean in the heart of Sherbrooke.">L'esprit de la Méditerranée au cœur de Sherbrooke.</h1>
+    <p class="lead" data-fr="Cafés, boissons signatures et saveurs authentiques dans une ambiance chaleureuse." data-en="Coffees, signature drinks and authentic flavours in a warm atmosphere.">Cafés, boissons signatures et saveurs authentiques dans une ambiance chaleureuse.</p>
+    <div class="badges">
+      <span class="badge" data-fr="Sur place" data-en="Dine-in">Sur place</span>
+      <span class="badge" data-fr="À emporter" data-en="Take-out">À emporter</span>
+      <span class="badge" data-fr="Déjeuner" data-en="Breakfast">Déjeuner</span>
+      <span class="badge" data-fr="Ouvert depuis mars 2025" data-en="Open since March 2025">Ouvert depuis mars 2025</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#fetes" data-fr="Voir le menu des Fêtes" data-en="See the Holiday Menu">Voir le menu des Fêtes</a>
+      <a class="btn btn-ghost" href="#visite" data-fr="Nous trouver" data-en="Find Us">Nous trouver</a>
+    </div>
+  </div>
+</div>
+
+<section id="fetes">
+  <div class="wrap">
+    <div class="festive">
+      <div class="kicker" data-fr="Nouveau · Temps des Fêtes 2026" data-en="New · Holiday Season 2026">Nouveau · Temps des Fêtes 2026</div>
+      <h2 data-fr="Le menu des Fêtes est arrivé" data-en="The Holiday Menu is here">Le menu des Fêtes est arrivé</h2>
+      <p class="sub" data-fr="La magie des Fêtes s'invite chez Café Delyssa : boissons gourmandes, saveurs réconfortantes et délicieuses nouveautés pour le déjeuner, tout au long des Fêtes." data-en="Holiday magic at Café Delyssa: indulgent drinks, comforting flavours and delicious new breakfast creations, all season long.">La magie des Fêtes s'invite chez Café Delyssa : boissons gourmandes, saveurs réconfortantes et délicieuses nouveautés pour le déjeuner, tout au long des Fêtes.</p>
+      <div class="cards">
+        <div class="fcard">
+          <span class="tag" data-fr="Boissons festives" data-en="Festive drinks">Boissons festives</span>
+          <h3 data-fr="Menthe poivrée, pain d'épices, tiramisu, S'mores" data-en="Peppermint, gingerbread, tiramisu, S'mores">Menthe poivrée, pain d'épices, tiramisu, S'mores</h3>
+          <p data-fr="Des créations gourmandes et réconfortantes, à savourer sur place ou à emporter." data-en="Indulgent, comforting creations — enjoy them here or to go.">Des créations gourmandes et réconfortantes, à savourer sur place ou à emporter.</p>
+        </div>
+        <div class="fcard">
+          <span class="tag" data-fr="De retour" data-en="Back again">De retour</span>
+          <h3 data-fr="Les trompe-l'œil de Sherbrooke" data-en="Sherbrooke's trompe-l'œil desserts">Les trompe-l'œil de Sherbrooke</h3>
+          <p data-fr="Nos desserts trompe-l'œil préférés sont de retour pour le temps des Fêtes — des créations gourmandes, surprenantes et irrésistibles, disponibles depuis le 20 novembre." data-en="Our favourite trompe-l'œil desserts are back for the holidays — indulgent, surprising and irresistible, available since November 20.">Nos desserts trompe-l'œil préférés sont de retour pour le temps des Fêtes — des créations gourmandes, surprenantes et irrésistibles, disponibles depuis le 20 novembre.</p>
+        </div>
+        <div class="fcard">
+          <span class="tag" data-fr="Pour les petits" data-en="For the little ones">Pour les petits</span>
+          <h3 data-fr="Les Petits Appétits" data-en="Les Petits Appétits">Les Petits Appétits</h3>
+          <p data-fr="Un tout nouveau trio gourmand pour vos petits trésors : un grilled cheese doré et fondant, un milkshake au Nutella et un suçon de Noël plein de magie." data-en="A brand-new trio for your little ones: a golden, melty grilled cheese, a Nutella milkshake and a magical Christmas lollipop.">Un tout nouveau trio gourmand pour vos petits trésors : un grilled cheese doré et fondant, un milkshake au Nutella et un suçon de Noël plein de magie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="kicker" data-fr="Le menu" data-en="The Menu">Le menu</div>
+    <h2 data-fr="Nos spécialités" data-en="Our Specialties">Nos spécialités</h2>
+    <p class="sub" data-fr="Crêpes, déjeuners, plats salés et boissons signatures — le tout préparé avec des saveurs authentiques." data-en="Crêpes, breakfast, savoury dishes and signature drinks — all made with authentic flavours.">Crêpes, déjeuners, plats salés et boissons signatures — le tout préparé avec des saveurs authentiques.</p>
+    <div class="menu-grid">
+      <div class="mcard">
+        <h3 data-fr="Crêpes" data-en="Crêpes">Crêpes</h3>
+        <p data-fr="Sucrées à la fraise ou salées au fromage — et notre crêpe pomme, pacane et caramel. Généreuses et gourmandes, comme on les aime." data-en="Sweet strawberry crêpes or savoury cheese crêpes — plus our apple, pecan and caramel crêpe. Generous and indulgent, just the way we like them.">Sucrées à la fraise ou salées au fromage — et notre crêpe pomme, pacane et caramel. Généreuses et gourmandes, comme on les aime.</p>
+      </div>
+      <div class="mcard">
+        <h3 data-fr="Déjeuner" data-en="Breakfast">Déjeuner</h3>
+        <p data-fr="Sandwichs déjeuner — bagels, muffins anglais et wraps, préparés avec œufs, fromage et bacon de bœuf. Grilled cheese (pain doré, dinde, fromage fondant), bouchées d'œufs (Bacon &amp; Cheddar ou Légumes &amp; Fromage) et muffin anglais (œuf, saucisse, cheddar)." data-en="Breakfast sandwiches — bagels, English muffins and wraps, made with eggs, cheese and beef bacon. Grilled cheese (golden bread, turkey, melted cheese), egg bites (Bacon &amp; Cheddar or Vegetables &amp; Cheese) and English muffin (egg, sausage, cheddar).">Sandwichs déjeuner — bagels, muffins anglais et wraps, préparés avec œufs, fromage et bacon de bœuf. Grilled cheese (pain doré, dinde, fromage fondant), bouchées d'œufs (Bacon &amp; Cheddar ou Légumes &amp; Fromage) et muffin anglais (œuf, saucisse, cheddar).</p>
+      </div>
+      <div class="mcard">
+        <h3 data-fr="Salé" data-en="Savoury">Salé</h3>
+        <p data-fr="Bols Delyssa — riz brun, tomates, concombres, oignons, olives et sauce signature Delyssa, avec poulet, crevettes, thon ou en version végé. Tacos Delyssa Suprême — tortilla grillée, poulet ou bœuf, frites croustillantes, mozzarella, cheddar fondant, laitue, oignons et sauce signature. Et la poutine Delyssa." data-en="Delyssa bowls — brown rice, tomatoes, cucumbers, onions, olives and our signature Delyssa sauce, with chicken, shrimp, tuna or veggie. Delyssa Supreme Tacos — grilled tortilla, chicken or beef, crispy fries, mozzarella, melted cheddar, lettuce, onions and signature sauce. Plus the Delyssa poutine.">Bols Delyssa — riz brun, tomates, concombres, oignons, olives et sauce signature Delyssa, avec poulet, crevettes, thon ou en version végé. Tacos Delyssa Suprême — tortilla grillée, poulet ou bœuf, frites croustillantes, mozzarella, cheddar fondant, laitue, oignons et sauce signature. Et la poutine Delyssa.</p>
+      </div>
+      <div class="mcard">
+        <h3 data-fr="Boissons signatures" data-en="Signature Drinks">Boissons signatures</h3>
+        <p data-fr="Cafés, matchas, chais et boissons fruitées — pomme, citrouille, cannelle, noisette, caramel et canneberge. Essayez le matcha canneberge et le café glacé Dubaï." data-en="Coffees, matchas, chais and fruity drinks — apple, pumpkin, cinnamon, hazelnut, caramel and cranberry. Try the cranberry matcha and the Dubai iced coffee.">Cafés, matchas, chais et boissons fruitées — pomme, citrouille, cannelle, noisette, caramel et canneberge. Essayez le matcha canneberge et le café glacé Dubaï.</p>
+      </div>
+      <div class="mcard">
+        <h3 data-fr="Douceurs" data-en="Sweet Treats">Douceurs</h3>
+        <p data-fr="Mignardises, gaufres et croissant pistache — à savourer avec votre café préféré." data-en="Petits fours, waffles and pistachio croissant — best enjoyed with your favourite coffee.">Mignardises, gaufres et croissant pistache — à savourer avec votre café préféré.</p>
+      </div>
+      <div class="mcard">
+        <h3 data-fr="Sur place ou à emporter" data-en="Dine-in or Take-out">Sur place ou à emporter</h3>
+        <p data-fr="Tout le menu se savoure sur place, dans notre ambiance chaleureuse, ou à emporter avec votre café préféré." data-en="The whole menu is yours to enjoy here, in our warm atmosphere, or to take away with your favourite coffee.">Tout le menu se savoure sur place, dans notre ambiance chaleureuse, ou à emporter avec votre café préféré.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vip">
+  <div class="wrap">
+    <div class="vip">
+      <div class="kicker" data-fr="Carte Delyssa VIP" data-en="Delyssa VIP Card">Carte Delyssa VIP</div>
+      <h2 data-fr="Plus qu'un café, une expérience" data-en="More than a café — an experience">Plus qu'un café, une expérience</h2>
+      <p data-fr-html="La carte Delyssa VIP : <strong>15 % de rabais sur tout le menu</strong>, des offres et privilèges exclusifs, des gratuités et des promotions saisonnières. Disponible directement au café." data-en-html="The Delyssa VIP card: <strong>15% off the entire menu</strong>, exclusive offers and perks, freebies and seasonal promotions. Available right at the café.">La carte Delyssa VIP : <strong>15 % de rabais sur tout le menu</strong>, des offres et privilèges exclusifs, des gratuités et des promotions saisonnières. Disponible directement au café.</p>
+    </div>
+  </div>
+</section>
+
+<section id="images">
+  <div class="wrap">
+    <div class="kicker" data-fr="En images" data-en="In Pictures">En images</div>
+    <h2 data-fr="Nos créations, sur Instagram" data-en="Our Creations, on Instagram">Nos créations, sur Instagram</h2>
+    <p class="sub" data-fr="Photos et nouveautés du moment sur notre compte Instagram @cafe_delyssa — cliquez pour voir la publication." data-en="Photos and the latest news on our Instagram account @cafe_delyssa — tap to see the post.">Photos et nouveautés du moment sur notre compte Instagram @cafe_delyssa — cliquez pour voir la publication.</p>
+    <div class="gal">
+      <a class="gcard" href="https://www.instagram.com/p/DflEtZrFVC2/" target="_blank" rel="noopener">
+        <div class="gtile t1">F</div>
+        <div class="gbody">
+          <h3 data-fr="Menu des Fêtes 2026" data-en="Holiday Menu 2026">Menu des Fêtes 2026</h3>
+          <p data-fr="Lancement du 12 novembre — boissons festives et nouveautés déjeuner." data-en="Launched November 12 — festive drinks and new breakfast items.">Lancement du 12 novembre — boissons festives et nouveautés déjeuner.</p>
+          <span class="go" data-fr="Voir sur Instagram →" data-en="See on Instagram →">Voir sur Instagram →</span>
+        </div>
+      </a>
+      <a class="gcard" href="https://www.instagram.com/p/Df8Z_zBNZTy/" target="_blank" rel="noopener">
+        <div class="gtile t2">T</div>
+        <div class="gbody">
+          <h3 data-fr="Les trompe-l'œil sont de retour" data-en="The trompe-l'œil are back">Les trompe-l'œil sont de retour</h3>
+          <p data-fr="Nos desserts trompe-l'œil, disponibles depuis le 20 novembre." data-en="Our trompe-l'œil desserts, available since November 20.">Nos desserts trompe-l'œil, disponibles depuis le 20 novembre.</p>
+          <span class="go" data-fr="Voir sur Instagram →" data-en="See on Instagram →">Voir sur Instagram →</span>
+        </div>
+      </a>
+      <a class="gcard" href="https://www.instagram.com/p/DgQ5iAltpp1/" target="_blank" rel="noopener">
+        <div class="gtile t3">P</div>
+        <div class="gbody">
+          <h3 data-fr="Les Petits Appétits" data-en="Les Petits Appétits">Les Petits Appétits</h3>
+          <p data-fr="Le trio gourmand des petits — grilled cheese, milkshake Nutella, suçon de Noël." data-en="The little ones' gourmet trio — grilled cheese, Nutella milkshake, Christmas lollipop.">Le trio gourmand des petits — grilled cheese, milkshake Nutella, suçon de Noël.</p>
+          <span class="go" data-fr="Voir sur Instagram →" data-en="See on Instagram →">Voir sur Instagram →</span>
+        </div>
+      </a>
+      <a class="gcard" href="https://www.instagram.com/p/De0IBNxtnvY/" target="_blank" rel="noopener">
+        <div class="gtile t4">B</div>
+        <div class="gbody">
+          <h3 data-fr="Nos meilleurs vendeurs" data-en="Our best sellers">Nos meilleurs vendeurs</h3>
+          <p data-fr="Bols Delyssa et tacos Delyssa Suprême — généreux et remplis de saveurs." data-en="Delyssa bowls and Supreme tacos — generous and full of flavour.">Bols Delyssa et tacos Delyssa Suprême — généreux et remplis de saveurs.</p>
+          <span class="go" data-fr="Voir sur Instagram →" data-en="See on Instagram →">Voir sur Instagram →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="visite">
+  <div class="wrap">
+    <div class="kicker" data-fr="Infos pratiques" data-en="Practical Info">Infos pratiques</div>
+    <h2 data-fr="Nous trouver" data-en="Find Us">Nous trouver</h2>
+    <p class="sub" data-fr="Une seule adresse, au cœur de Sherbrooke." data-en="One address, in the heart of Sherbrooke.">Une seule adresse, au cœur de Sherbrooke.</p>
+    <div class="visit-grid">
+      <div class="vcard">
+        <h3 data-fr="Adresse" data-en="Address">Adresse</h3>
+        <p>4700, boul. de Portland, suite 200<br>Sherbrooke, QC J1L 0H6</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+Delyssa+4700+boulevard+de+Portland+Sherbrooke" target="_blank" rel="noopener" data-fr="Itinéraire →" data-en="Directions →">Itinéraire →</a></p>
+        <p style="color:var(--muted);font-size:14px" data-fr="Heures d'ouverture affichées sur notre page Instagram." data-en="Opening hours are posted on our Instagram page.">Heures d'ouverture affichées sur notre page Instagram.</p>
+      </div>
+      <div class="vcard">
+        <h3 data-fr="Contact" data-en="Contact">Contact</h3>
+        <p><a class="big-phone" href="tel:+18193462000">819-346-2000</a></p>
+        <p><a href="https://www.instagram.com/cafe_delyssa" target="_blank" rel="noopener">Instagram @cafe_delyssa</a></p>
+        <p><a href="https://www.facebook.com/share/16BJtx8Gig/?mibextid=wwXIfr" target="_blank" rel="noopener" data-fr="Facebook — Café Delyssa" data-en="Facebook — Café Delyssa">Facebook — Café Delyssa</a></p>
+      </div>
+      <div class="vcard">
+        <h3 data-fr="Une commande ? Une question ?" data-en="An order? A question?">Une commande ? Une question ?</h3>
+        <p data-fr="Appelez-nous ou écrivez-nous — on vous répond avec plaisir. Le menu du jour vous attend au café." data-en="Call us or write to us — we're happy to help. Today's menu is waiting for you at the café.">Appelez-nous ou écrivez-nous — on vous répond avec plaisir. Le menu du jour vous attend au café.</p>
+        <p><a class="btn btn-primary" href="tel:+18193462000" data-fr="Appeler" data-en="Call">Appeler</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:#F7F2E6">CAFÉ DELYSSA</strong> — <span data-fr="Café · Crêperie — Sherbrooke" data-en="Café · Crêperie — Sherbrooke">Café · Crêperie — Sherbrooke</span></p>
+    <p>4700, boul. de Portland, suite 200, Sherbrooke, QC J1L 0H6 · <a href="tel:+18193462000">819-346-2000</a></p>
+    <p><a href="https://www.instagram.com/cafe_delyssa" target="_blank" rel="noopener">Instagram @cafe_delyssa</a></p>
+    <div class="demo-note" data-fr="Site de démonstration préparé pour Café Delyssa — les informations proviennent de ses pages publiques (Instagram et Facebook)." data-en="Demo website prepared for Café Delyssa — information comes from its public pages (Instagram and Facebook).">Site de démonstration préparé pour Café Delyssa — les informations proviennent de ses pages publiques (Instagram et Facebook).</div>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <a class="sticky-call" href="tel:+18193462000"><span data-fr="Appeler" data-en="Call">Appeler</span></a>
+  <a class="sticky-dir" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9+Delyssa+4700+boulevard+de+Portland+Sherbrooke" target="_blank" rel="noopener"><span data-fr="Itinéraire" data-en="Directions">Itinéraire</span></a>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('langToggle');
+  var lang = 'fr';
+  function apply(l){
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(function(el){
+      el.textContent = el.getAttribute(l === 'fr' ? 'data-fr' : 'data-en');
+    });
+    document.querySelectorAll('[data-fr-html]').forEach(function(el){
+      el.innerHTML = el.getAttribute(l === 'fr' ? 'data-fr-html' : 'data-en-html');
+    });
+    btn.textContent = (l === 'fr') ? 'EN' : 'FR';
+  }
+  btn.addEventListener('click', function(){
+    apply(lang === 'fr' ? 'en' : 'fr');
+  }, { once: false });
+})();
+</script>
+</body>
+</html>
